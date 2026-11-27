@@ -102,7 +102,19 @@ footer { padding: 16px 0 24px; border-top: 1px solid var(--line); color: var(--m
   .timeline { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.back-to-top { position: fixed; z-index: 2; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--green); color: #fff; font: 700 24px/1 system-ui, sans-serif; cursor: pointer; }
+.back-to-top:hover { background: #103d33; }
+.back-to-top[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top:not([hidden]) { animation: back-to-top-float 2.6s ease-in-out infinite; }
+  .back-to-top:hover, .back-to-top:focus-visible { animation-play-state: paused; }
+}
+@keyframes back-to-top-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
 @media print {
+  .back-to-top { display: none; }
   nav { display: none; }
   .hero { min-height: 0; padding: 12px; background: white; color: black; }
   .eyebrow { color: var(--green); }
@@ -114,7 +126,7 @@ footer { padding: 16px 0 24px; border-top: 1px solid var(--line); color: var(--m
 </style>
 </head>
 <body>
-<header><strong>DA NANG · HOI AN</strong><nav aria-label="페이지 메뉴"><a href="#flights">항공편</a><a href="#routes">이동 동선</a><a href="#itinerary">일정</a><a href="#checklist">준비</a></nav></header>
+<header id="page-top" tabindex="-1"><strong>DA NANG · HOI AN</strong><nav aria-label="페이지 메뉴"><a href="#flights">항공편</a><a href="#routes">이동 동선</a><a href="#itinerary">일정</a><a href="#checklist">준비</a></nav></header>
 <main>
 <div class="hero"><p class="eyebrow">베트남 다낭 · 호이안</p><p class="date">2027년 2월 26일 금요일 – 3월 2일 화요일</p></div>
 <div class="summary"><div><strong>6명</strong><span>가족여행</span></div><div><strong>3박</strong><span>다낭 숙소</span></div><div><strong>2월 28일</strong><span>호이안 당일치기</span></div></div>
@@ -146,8 +158,21 @@ footer { padding: 16px 0 24px; border-top: 1px solid var(--line); color: var(--m
 </div></section>
 </main>
 <footer>여행 정보 · <a href="https://vietnam.travel/things-to-do/da-nang-travel-guides/">다낭 이동 안내</a> · <a href="https://danangfantasticity.com/en/the-dragon-show">용다리 공연</a> · <a href="https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/">호이안 관광 안내</a> · <a href="https://www.onthegotours.com/Vietnam/Danang-Beach-Break-Superior-9-days">해변 사진 출처</a></footer>
+<button class="back-to-top" type="button" aria-label="맨 위로 가기" hidden><span aria-hidden="true">↑</span></button>
 <script>
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const backToTop = document.querySelector('.back-to-top');
+function updateBackToTop() {
+  backToTop.hidden = window.scrollY < 320;
+}
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+window.addEventListener('pageshow', updateBackToTop);
+backToTop.addEventListener('click', () => {
+  document.querySelector('#page-top').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+});
+updateBackToTop();
 
 for (const day of document.querySelectorAll('#itinerary details')) {
   const summary = day.querySelector('summary');
