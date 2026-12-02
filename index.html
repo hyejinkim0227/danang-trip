@@ -4,168 +4,431 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>다낭 가족여행 일정</title>
+<meta name="description" content="2027년 2월 26일부터 3월 2일까지, 6명이 함께하는 다낭·호이안 가족여행 일정과 준비 목록">
+<meta name="theme-color" content="#1f2b4d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  디자인: 흰 바탕 + 네이비 + 오렌지.
+  사진은 Wikimedia Commons 사진이며 출처는 푸터에 표기. 실제 여행 사진으로 바꿀 수 있다.
+-->
 <style>
 :root {
   color-scheme: light;
-  --ink: #182f2a;
-  --muted: #52665f;
-  --paper: #f5f7f4;
-  --green: #155647;
-  --tint: #eaf2ed;
-  --line: #dae4de;
+  --bg: #efe9e0;
+  --surface: #e2d9cb;
+  --card: #f8f4ee;
+  --ink: #22261f;
+  --muted: #565b50;
+  --line: #d3c8b7;
+  --accent: #2e5b44;
+  --accent-ink: #f4efe6;
+  --clay: #9a4a28;
   --radius: 14px;
+  --wrap: min(1180px, calc(100% - 48px));
+  --serif: "Noto Serif KR", "Zilla Slab", serif;
+  --slab: "Zilla Slab", "Noto Serif KR", serif;
+  --sans: "IBM Plex Sans KR", system-ui, "Apple SD Gothic Neo", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, "Apple SD Gothic Neo", sans-serif; }
-a { color: var(--green); text-underline-offset: 3px; }
-:focus-visible { outline: 3px solid #966039; outline-offset: 3px; }
-header, main, footer { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-block: 12px; }
-header strong { font-size: .875rem; letter-spacing: .1em; color: var(--green); }
-nav { display: flex; flex-wrap: wrap; gap: 4px; }
-nav a { display: grid; place-items: center; min-height: 42px; padding-inline: 10px; border-radius: 8px; color: var(--ink); font-size: .875rem; text-decoration: none; }
-nav a:hover { background: var(--tint); }
-.hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  gap: 5px;
-  min-height: clamp(144px, 20vw, 208px);
-  padding: clamp(20px, 4vw, 38px);
-  border-radius: 20px;
-  color: #fff;
-  background: linear-gradient(90deg, #0b3029f5, #123e37a8 65%, #123e3740), url('https://www.onthegotours.com/repository/Danang-vietnam-1034021755269789_crop_flip_2250_1200_f2f2f2_center-center.jpg') center 55%/cover, #286859;
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, li { word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: 8px; }
+.skip:focus { top: 12px; }
+
+/* ---------- header ---------- */
+.site-head { position: absolute; inset: 0 0 auto; z-index: 5; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+.mark { font: 600 .9375rem/1 var(--slab); letter-spacing: .14em; color: #fff; text-decoration: none; }
+.site-head nav { display: flex; gap: 2px; }
+.site-head nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 14px; border-radius: 999px; color: #fff; font-size: .9375rem; font-weight: 500; text-decoration: none; transition: background .2s; }
+.site-head nav a:hover { background: rgb(255 255 255 / .16); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; overflow: hidden; isolation: isolate; }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(16 30 24 / .45) 0%, rgb(16 30 24 / 0) 28%, rgb(16 30 24 / 0) 42%, rgb(16 30 24 / .78) 100%); }
+.hero .wrap { padding-block: 0 clamp(28px, 5vw, 56px); }
+.hero__kicker { margin: 0 0 14px; font: 500 .9375rem/1.4 var(--sans); letter-spacing: .02em; opacity: .92; }
+.hero h1 { margin: 0; font: 600 clamp(2.5rem, 7.2vw, 5.75rem)/1.08 var(--serif); letter-spacing: -.03em; max-width: 14em; }
+.hero__date { margin: 18px 0 0; font: 500 clamp(1.0625rem, 1.8vw, 1.375rem)/1.4 var(--slab); letter-spacing: .01em; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; list-style: none; border-top: 1px solid rgb(255 255 255 / .38); }
+.facts li { padding: 16px 18px 0 0; }
+.facts li + li { padding-left: 18px; border-left: 1px solid rgb(255 255 255 / .38); }
+.facts strong { display: block; font: 500 clamp(1.25rem, 2.4vw, 1.75rem)/1.2 var(--serif); }
+.facts span { font-size: .9375rem; opacity: .88; }
+[data-enter] > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+[data-enter] > *:nth-child(2) { animation-delay: .08s; }
+[data-enter] > *:nth-child(3) { animation-delay: .16s; }
+[data-enter] > *:nth-child(4) { animation-delay: .26s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- sections ---------- */
+section { padding-block: clamp(64px, 9vw, 120px); scroll-margin-top: 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 8px 24px; margin-bottom: clamp(28px, 4vw, 44px); }
+.eyebrow { margin: 0 0 10px; color: var(--clay); font: 600 .8125rem/1 var(--slab); letter-spacing: .16em; text-transform: uppercase; }
+h2 { margin: 0; font: 600 clamp(1.875rem, 4vw, 3rem)/1.15 var(--serif); letter-spacing: -.025em; }
+h3 { margin: 0; font: 600 clamp(1.25rem, 2vw, 1.5rem)/1.3 var(--serif); letter-spacing: -.015em; }
+.note { color: var(--muted); font-size: .9375rem; max-width: 62ch; }
+
+/* ---------- flights ---------- */
+.flights { background: var(--bg); }
+.passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pass { position: relative; display: grid; grid-template-rows: auto 1fr auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pass__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px dashed var(--line); }
+.pass__dir { font-weight: 600; }
+.pass__no { font: 600 1rem/1 var(--slab); letter-spacing: .08em; padding: 7px 10px; border-radius: 8px; background: var(--surface); }
+.pass__route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 28px 24px; }
+.pass__route > div:last-child { text-align: right; }
+.code { display: block; font: 500 clamp(2.75rem, 5.4vw, 4.25rem)/1 var(--slab); letter-spacing: -.01em; }
+.time { display: block; margin-top: 8px; font: 600 1.375rem/1 var(--slab); color: var(--accent); }
+.when { display: block; margin-top: 6px; color: var(--muted); font-size: .9375rem; }
+.leg { display: grid; justify-items: center; gap: 6px; color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.leg::before { content: ""; width: clamp(48px, 8vw, 110px); border-top: 2px dotted var(--clay); }
+.pass__foot { padding: 14px 24px; background: var(--surface); font-size: .9375rem; }
+.pass__foot strong { color: var(--accent); }
+.flights .note { margin-top: 20px; }
+
+/* ---------- itinerary ---------- */
+.days { background: var(--surface); }
+.day { border-top: 1px solid var(--line); }
+.day:last-of-type { border-bottom: 1px solid var(--line); }
+.day > summary { display: grid; grid-template-columns: minmax(180px, auto) 1fr 44px; align-items: center; gap: 6px 28px; padding-block: 22px; cursor: pointer; list-style: none; }
+.day > summary::-webkit-details-marker { display: none; }
+.day > summary h3 { transition: color .2s; }
+.day > summary:hover h3 { color: var(--clay); }
+.day__toggle { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); transition: background .2s, border-color .2s; }
+.day__toggle::before { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translate(-50%, -70%) rotate(45deg); transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.day > summary:hover .day__toggle { border-color: var(--ink); }
+.day[open] .day__toggle::before { transform: translate(-50%, -30%) rotate(-135deg); }
+.day__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-bottom: clamp(28px, 4vw, 44px); }
+.day__body .timeline { margin-top: 0; }
+.day--plain .day__body > div { grid-column: 1; }
+@media (max-width: 900px) { .day__body { grid-template-columns: 1fr; } .day > summary { grid-template-columns: 1fr 44px; } .day > summary h3 { grid-row: 2; grid-column: 1; } .day__toggle { grid-row: 1 / 3; grid-column: 2; } }
+.day__media { position: sticky; top: 24px; display: grid; gap: 12px; }
+.frame { overflow: hidden; border-radius: var(--radius); background: var(--line); }
+.frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.frame:hover img { transform: scale(1.025); }
+.day__date { display: flex; align-items: baseline; gap: 12px; }
+.day__num { font: 500 clamp(3rem, 6vw, 4.5rem)/.9 var(--slab); color: var(--accent); letter-spacing: -.02em; }
+.day__dow { font: 600 .9375rem/1.2 var(--sans); color: var(--clay); }
+.timeline { list-style: none; margin: 22px 0 0; padding: 0; }
+.timeline li { position: relative; display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.timeline time, .timeline .t { font: 600 1.0625rem/1.5 var(--slab); color: var(--ink); }
+.timeline .t { font: 500 .9375rem/1.6 var(--sans); color: var(--muted); }
+.timeline strong { font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; color: var(--muted); font-size: .9375rem; }
+.chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .8125rem; font-weight: 500; }
+.dur { font: 500 .9375rem/1 var(--slab); color: var(--ink); }
+.meta a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 500; }
+.opt { margin-left: 6px; padding: 2px 8px; border: 1px solid var(--clay); border-radius: 999px; color: var(--clay); font-size: .75rem; font-weight: 600; vertical-align: 2px; }
+.days .note { margin-top: 28px; }
+
+/* option course */
+.option { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: clamp(40px, 6vw, 72px); background: var(--ink); color: #f1ece3; border-radius: calc(var(--radius) + 6px); overflow: hidden; }
+.option__body { padding: clamp(28px, 4vw, 52px); }
+.option .eyebrow { color: #e3a27f; }
+.option h3 { font-size: clamp(1.625rem, 3vw, 2.25rem); }
+.option p { color: #d6d0c4; }
+.option .timeline li { border-color: rgb(255 255 255 / .14); }
+.option .timeline time, .option .timeline strong { color: #fff; }
+.option .timeline .t, .option .meta { color: #c9c3b6; }
+.option .dur { color: #fff; }
+.option .chip { background: #e3a27f; color: #2a1d17; }
+.option a { color: #f0c3a6; }
+.option__media { position: relative; min-height: 320px; overflow: hidden; }
+.option__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.option__media:hover img { transform: scale(1.025); }
+
+/* ---------- checklist ---------- */
+.prep { background: var(--bg); }
+.progress { display: flex; align-items: center; gap: 14px; min-width: 220px; }
+.bar { flex: 1; height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; transition: width .4s cubic-bezier(.2,.7,.2,1); }
+#progress { font: 600 1.0625rem/1 var(--slab); white-space: nowrap; }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.check { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.check:hover { transform: translateY(-2px); border-color: #bfb19b; box-shadow: 0 10px 24px -18px rgb(34 38 31 / .5); }
+.check input { appearance: none; width: 26px; height: 26px; margin: 2px 0 0; border: 2px solid var(--accent); border-radius: 8px; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.check input::after { content: ""; width: 7px; height: 13px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px) scale(0); transition: transform .2s; }
+.check input:checked { background: var(--accent); }
+.check input:checked::after { transform: rotate(45deg) translate(-1px, -1px) scale(1); }
+.check strong { display: block; font: 600 1.125rem/1.4 var(--serif); }
+.check small { display: block; margin-top: 6px; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
+.check:has(input:checked) strong { text-decoration: line-through; text-decoration-color: var(--clay); }
+
+/* ---------- footer ---------- */
+footer { background: var(--ink); color: #cfc8bb; padding-block: 48px; font-size: .875rem; }
+footer .wrap { display: grid; gap: 14px; }
+footer .mark { color: #fff; }
+footer a { color: #f0c3a6; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.links a { display: inline-flex; align-items: center; min-height: 36px; }
+.credit { color: #9f998d; font-size: .8125rem; }
+
+.back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1.25rem; cursor: pointer; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .45); transition: transform .2s; }
+.back-to-top:hover { transform: translateY(-2px); }
+.back-to-top:active { transform: translateY(0) scale(.96); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .passes, .checks { grid-template-columns: 1fr; }
+  .day__media { position: static; grid-template-columns: 1fr 1fr; }
+  .day__media .frame:only-child { grid-column: 1 / -1; }
+  .option { grid-template-columns: 1fr; }
+  .option__media { order: -1; min-height: 260px; }
 }
-.hero p { margin: 0; }
-.eyebrow { color: #e4f1e7; font-size: .875rem; font-weight: 650; }
-.hero .date { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 650; }
-.summary { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; padding-block: 12px; background: var(--tint); border: 1px solid var(--line); border-radius: var(--radius); }
-.summary div { padding: 0 6px; text-align: center; }
-.summary div + div { border-left: 1px solid #ccdcd2; }
-.summary strong, .summary span { display: block; }
-.summary span, .muted, .route-note { color: var(--muted); font-size: .875rem; }
-section { margin-block: clamp(28px, 4vw, 44px); scroll-margin-top: 16px; }
-h2 { margin: 0 0 12px; font-size: clamp(1.125rem, 2.3vw, 1.375rem); font-weight: 720; letter-spacing: -.025em; line-height: 1.35; }
-.sectionhead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
-.card, details, .route-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-.card { padding: 16px 18px; }
-.flight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.flight-label { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: .875rem; color: var(--green); font-weight: 650; }
-.flight-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; margin-block: 12px; }
-.flight-row div:last-child { text-align: right; }
-.flight-row strong { display: block; font-size: clamp(1.25rem, 3vw, 1.625rem); line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--green); }
-.flight-row div span { display: block; margin-top: 4px; font-size: .875rem; font-weight: 650; }
-.duration, .mode, .day { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--tint); color: var(--green); font-size: .875rem; font-weight: 600; }
-.duration { white-space: nowrap; }
-.flight-card p { margin: 0; padding-top: 9px; border-top: 1px solid var(--line); }
-.route-wrap { overflow: hidden; }
-.route-table { width: 100%; border-collapse: collapse; text-align: left; }
-.route-table th, .route-table td { padding: 12px 16px; vertical-align: top; }
-.route-table thead { background: var(--tint); color: var(--green); font-size: .875rem; }
-.route-table tbody tr + tr { border-top: 1px solid var(--line); }
-.route-table tbody th { width: 96px; white-space: nowrap; color: var(--green); font-size: .875rem; }
-.route-table ul, .timeline { list-style: none; margin: 0; padding: 0; }
-.segment { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; }
-.segment + .segment { margin-top: 8px; }
-.segment strong, .timeline strong { font-weight: 700; }
-.route-table a { font-size: .875rem; white-space: nowrap; }
-.route-table a:hover { color: #8b4c2b; }
-.route-note { margin: 9px 0 0; }
-.route-time, .timeline time, .time-label { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
-details + details { margin-top: 8px; }
-summary { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; cursor: pointer; list-style: none; border-radius: var(--radius); }
-summary:hover { background: #f2f7f3; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: '＋'; color: var(--green); }
-details[open] summary::after { content: '−'; }
-.day { text-align: center; }
-.timeline { padding: 0 16px 6px; }
-.timeline li { display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: baseline; gap: 12px; padding-block: 9px; border-top: 1px solid var(--line); }
-.checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
-.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--green); }
-.check strong, .check small { display: block; }
-.check small { margin-top: 4px; color: var(--muted); font-size: .875rem; }
-footer { padding: 16px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-@media (max-width: 670px) {
-  header, main, footer { width: calc(100% - 28px); }
-  header { padding-block: 8px; }
-  nav { gap: 0; }
-  nav a { padding-inline: 7px; }
-  .flight-grid, .checks { grid-template-columns: 1fr; }
-  .route-table th, .route-table td { padding: 10px; }
-  .route-table tbody th { width: 62px; white-space: normal; }
-  .segment strong { flex-basis: 100%; }
-  summary, .timeline li { gap: 9px; }
-  summary { padding-inline: 12px; }
-  .timeline { padding-inline: 12px; }
+@media (max-width: 560px) {
+  :root { --wrap: calc(100% - 32px); }
+  .site-head nav a { padding-inline: 10px; font-size: .875rem; }
+  .mark { font-size: .8125rem; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li, .facts li + li { padding: 12px 0; border-left: 0; border-bottom: 1px solid rgb(255 255 255 / .28); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .facts strong { font-size: 1.125rem; }
+  .pass__route { padding: 22px 18px; gap: 10px; }
+  .pass__top, .pass__foot { padding-inline: 18px; }
+  .leg::before { width: 36px; }
+  .day__media { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 70px 1fr; gap: 12px; }
+  .progress { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.back-to-top { position: fixed; z-index: 2; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--green); color: #fff; font: 700 24px/1 system-ui, sans-serif; cursor: pointer; }
-.back-to-top:hover { background: #103d33; }
-.back-to-top[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .back-to-top:not([hidden]) { animation: back-to-top-float 2.6s ease-in-out infinite; }
-  .back-to-top:hover, .back-to-top:focus-visible { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@keyframes back-to-top-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+</style>
+<style>
+/* 흰 바탕 + 네이비 + 오렌지, 산세리프 */
+:root { --bg: #ffffff; --surface: #f4f4f2; --card: #ffffff; --ink: #1f2b4d; --muted: #5a6275; --line: #e3e3df; --accent: #1f2b4d; --accent-ink: #fff; --clay: #c4600a;
+  --serif: "IBM Plex Sans KR", "Rethink Sans", sans-serif; --slab: "Rethink Sans", "IBM Plex Sans KR", sans-serif; --radius: 18px; }
+h1, h2, h3, .check strong, .facts strong { font-weight: 700 !important; letter-spacing: -.035em; }
+.site-head .mark, .site-head nav a { color: var(--ink); }
+.site-head nav a:hover { background: var(--surface); }
+.hero { min-height: 0; display: block; color: var(--ink); background: var(--bg); }
+.hero::after { display: none; }
+.hero .wrap { padding-block: clamp(104px, 12vw, 136px) 0; }
+.hero h1.hero__kicker { font: 600 .9375rem/1.4 var(--sans) !important; letter-spacing: .02em; opacity: 1; }
+.hero__kicker { color: var(--clay); font-weight: 600; }
+.hero__date { color: var(--muted); }
+.facts { border-color: var(--line); }
+.facts li + li { border-color: var(--line); }
+.facts span { color: var(--muted); opacity: 1; }
+.pass { border: 0; background: var(--surface); }
+.pass__top { border-color: #d9d9d4; }
+.pass__no { background: var(--clay); color: #fff; }
+.pass__foot { background: #ebebe7; }
+.time, .day__num { color: var(--clay); }
+.days { background: var(--surface); }
+.day__num { font-weight: 600; }
+.chip { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.option { background: var(--accent); }
+.option .chip { background: var(--clay); color: #fff; }
+.check { border-color: var(--line); background: var(--surface); }
+.check input { border-color: var(--ink); }
+.bar i { background: var(--clay); }
+footer { background: var(--ink); }
+@media (max-width: 900px) {
 }
-@media print {
-  .back-to-top { display: none; }
-  nav { display: none; }
-  .hero { min-height: 0; padding: 12px; background: white; color: black; }
-  .eyebrow { color: var(--green); }
-  details:not([open]) > .timeline { display: block; }
-  details::details-content { content-visibility: visible; }
-  section { margin-block: 20px; }
-  .card, details, tr { break-inside: avoid; }
-}
+@media (max-width: 560px) { .hero .wrap { padding-top: 88px; } .facts li, .facts li + li { border-color: var(--line); } }
 </style>
 </head>
 <body>
-<header id="page-top" tabindex="-1"><strong>DA NANG · HOI AN</strong><nav aria-label="페이지 메뉴"><a href="#flights">항공편</a><a href="#routes">이동 동선</a><a href="#itinerary">일정</a><a href="#checklist">준비</a></nav></header>
-<main>
-<div class="hero"><p class="eyebrow">베트남 다낭 · 호이안</p><p class="date">2027년 2월 26일 금요일 – 3월 2일 화요일</p></div>
-<div class="summary"><div><strong>6명</strong><span>가족여행</span></div><div><strong>3박</strong><span>다낭 숙소</span></div><div><strong>2월 28일</strong><span>호이안 당일치기</span></div></div>
-<section class="trip-overview" id="flights">
-<div class="sectionhead"><h2>왕복 항공편</h2><span class="muted">각 공항 현지 시각</span></div>
-<div class="flight-grid">
-<article class="card flight-card"><div class="flight-label">가는 편 · 베트남항공 <strong class="mode">VN433</strong></div><div class="flight-row"><div><strong>23:55</strong><span>2/26(금) 인천 ICN</span></div><span class="duration">5시간 5분</span><div><strong>03:00</strong><span>2/27(토) 다낭 DAD</span></div></div><p class="muted">인천공항 20:55 도착 목표</p></article>
-<article class="card flight-card"><div class="flight-label">오는 편 · 트리니티항공 <strong class="mode">TW012</strong></div><div class="flight-row"><div><strong>23:35</strong><span>3/1(월) 다낭 DAD</span></div><span class="duration">4시간 30분</span><div><strong>06:05</strong><span>3/2(화) 인천 ICN</span></div></div><p class="muted">다낭공항 20:35 도착 목표</p></article>
-</div>
-<p class="route-note">시간은 기존 예약 기록 기준이에요. 편명은 같은 노선과 시간대의 공개 운항 정보를 기준으로 넣었어요. 다낭은 한국보다 2시간 느려요. 비행시간은 예약 시각과 시차로 계산했어요.</p>
-</section><section class="trip-overview" id="routes">
-<h2>날짜별 이동 동선</h2>
-<div class="route-wrap"><table class="route-table" aria-label="날짜별 이동 경로와 예상 시간"><thead><tr><th scope="col">날짜</th><th scope="col">경로 · 이동수단 · 예상시간</th></tr></thead><tbody><tr><th scope="row">2/26 금</th><td><ul><li class="segment"><strong>집 → 인천공항</strong><span class="mode">개별 이동</span><span class="route-time">출발지 기준 · 20:55 도착 목표</span></li></ul></td></tr><tr><th scope="row">2/27 토</th><td><ul><li class="segment"><strong>다낭공항 → 미케비치 숙소권</strong><span class="mode">픽업 밴</span><span class="route-time">15~25분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Da+Nang+International+Airport&amp;destination=My+Khe+Beach%2C+Da+Nang&amp;travelmode=driving" aria-label="다낭공항 → 미케비치 숙소권 지도" target="_blank" rel="noopener">지도</a></li><li class="segment"><strong>숙소권 → 미케비치 산책</strong><span class="mode">도보</span><span class="route-time">5~15분</span></li><li class="segment"><strong>미케비치 숙소권 → 용다리 (선택)</strong><span class="mode">차량</span><span class="route-time">10~20분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Dragon+Bridge%2C+Da+Nang&amp;travelmode=driving" aria-label="미케비치 숙소권 → 용다리 (선택) 지도" target="_blank" rel="noopener">지도</a></li></ul></td></tr><tr><th scope="row">2/28 일</th><td><ul><li class="segment"><strong>미케비치 숙소권 → 호이안 올드타운</strong><span class="mode">전용차</span><span class="route-time">45~60분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Hoi+An+Ancient+Town&amp;travelmode=driving" aria-label="미케비치 숙소권 → 호이안 올드타운 지도" target="_blank" rel="noopener">지도</a></li><li class="segment"><strong>내원교 → 투본강 등불 거리</strong><span class="mode">도보</span><span class="route-time">10~15분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Japanese+Covered+Bridge%2C+Hoi+An&amp;destination=Hoi+An+Night+Market&amp;travelmode=walking" aria-label="내원교 → 투본강 등불 거리 지도" target="_blank" rel="noopener">지도</a></li><li class="segment"><strong>호이안 올드타운 → 미케비치 숙소권</strong><span class="mode">전용차</span><span class="route-time">45~60분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Hoi+An+Ancient+Town&amp;destination=My+Khe+Beach%2C+Da+Nang&amp;travelmode=driving" aria-label="호이안 올드타운 → 미케비치 숙소권 지도" target="_blank" rel="noopener">지도</a></li></ul></td></tr><tr><th scope="row">3/1 월</th><td><ul><li class="segment"><strong>미케비치 숙소권 → 한시장</strong><span class="mode">차량</span><span class="route-time">10~20분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Han+Market%2C+Da+Nang&amp;travelmode=driving" aria-label="미케비치 숙소권 → 한시장 지도" target="_blank" rel="noopener">지도</a></li><li class="segment"><strong>한시장 → 미케비치 숙소권 (짐 회수)</strong><span class="mode">차량</span><span class="route-time">10~20분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Han+Market%2C+Da+Nang&amp;destination=My+Khe+Beach%2C+Da+Nang&amp;travelmode=driving" aria-label="한시장 → 미케비치 숙소권 (짐 회수) 지도" target="_blank" rel="noopener">지도</a></li><li class="segment"><strong>미케비치 숙소권 → 다낭공항</strong><span class="mode">픽업 밴</span><span class="route-time">15~25분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Da+Nang+International+Airport&amp;travelmode=driving" aria-label="미케비치 숙소권 → 다낭공항 지도" target="_blank" rel="noopener">지도</a></li></ul></td></tr><tr><th scope="row">3/1 월<br>(선택)</th><td><ul><li class="segment"><strong>미케비치 숙소권 ↔ 바나힐 입구</strong><span class="mode">전용차</span><span class="route-time">편도 약 45~60분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Sun+World+Ba+Na+Hills&amp;travelmode=driving" target="_blank" rel="noopener">지도</a></li><li class="segment"><strong>바나힐 입구 → 골든브리지</strong><span class="mode">케이블카</span><span class="route-time">탑승 약 15~20분 · 대기 별도</span><a href="https://danangfantasticity.com/en/see-and-do/sun-world-ba-na-hills-3" target="_blank" rel="noopener">이용 안내</a></li></ul></td></tr><tr><th scope="row">3/2 화</th><td><ul><li class="segment"><strong>인천공항 → 집</strong><span class="mode">개별 이동</span><span class="route-time">목적지 기준</span></li></ul></td></tr></tbody></table></div>
-<p class="route-note">숙소 주소가 확정되기 전이라 미케비치 일대를 기준으로 잡았어요. 예상시간은 편도 이동 기준이며 입국심사, 차량 대기, 식사·관광 시간은 별도예요.</p>
-</section><div class="layout">
-<section id="itinerary"><div class="sectionhead"><h2>날짜별 일정</h2><span class="muted">현지 시각</span></div>
-<details><summary><span class="day">2/26 금</span><strong>인천에서 출발</strong></summary><ul class="timeline"><li><time>20:55</time><span><strong>인천공항</strong> 도착 목표</span></li><li><time>23:55</time><span><strong>다낭행 출발</strong></span></li></ul></details>
-<details open><summary><span class="day">2/27 토</span><strong>다낭 도착 · 미케비치</strong></summary><ul class="timeline"><li><time>03:00</time><span><strong>다낭 도착</strong> · <strong>호텔</strong> 이동 후 휴식</span></li><li><time>12:00</time><span>늦은 점심 · <strong>미케비치</strong> 산책과 가족사진</span></li><li><time>18:30</time><span>저녁 식사</span></li><li><time>21:00</time><span>컨디션이 좋으면 <strong>용다리</strong> 불·물 쇼. 여행 주간에 운영 일정 확인.</span></li></ul></details>
-<details><summary><span class="day">2/28 일</span><strong>호이안 올드타운과 등불</strong></summary><ul class="timeline"><li><time>09:30</time><span>조식과 <strong>호텔</strong> 휴식 · 다낭에서 점심</span></li><li><time>14:00</time><span><strong>호이안</strong> 출발 · <strong>내원교</strong>, <strong>올드타운</strong> 골목, 카페</span></li><li><span class="time-label">저녁</span><span>저녁 식사와 <strong>투본강</strong> 등불 산책</span></li><li><time>20:00</time><span>다낭행 차량 탑승</span></li></ul></details>
-<details><summary><span class="day">3/1 월</span><strong>한시장 쇼핑 · 공항 이동</strong></summary><ul class="timeline"><li><span class="time-label">오전</span><span>조식 · 체크아웃 · <strong>호텔</strong>에 짐 맡기기</span></li><li><time>12:00</time><span>시내 점심 · <strong>한시장</strong> 쇼핑 · 카페</span></li><li><time>18:00</time><span>이른 저녁 · <strong>호텔</strong>에서 짐 찾기</span></li><li><time>20:35</time><span><strong>다낭공항</strong> 도착 목표</span></li><li><time>23:35</time><span><strong>인천행 출발</strong></span></li></ul></details>
-<details><summary><span class="day">3/1 월</span><strong>바나힐 골든브리지 · 선택 코스</strong></summary><ul class="timeline"><li><time>08:00</time><span>조식과 체크아웃 후 <strong>호텔</strong>에 짐을 맡기고 출발</span></li><li><span class="time-label">오전</span><span><strong>바나힐</strong> 케이블카 · <strong>골든브리지</strong> 산책과 가족사진</span></li><li><time>13:30</time><span><strong>다낭 시내</strong> 복귀 목표 · 늦은 점심과 <strong>한시장</strong>. 돌아오는 시간이 늦어지면 쇼핑을 줄여요.</span></li><li><time>20:35</time><span><strong>다낭공항</strong> 도착 목표</span></li></ul></details>
-<details><summary><span class="day">3/2 화</span><strong>인천 도착</strong></summary><ul class="timeline"><li><time>06:05</time><span><strong>인천공항</strong> 도착</span></li></ul></details>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head" id="page-top" tabindex="-1">
+  <div class="wrap">
+    <a class="mark" href="#page-top">DA NANG · HOI AN</a>
+    <nav aria-label="페이지 메뉴"><a href="#flights">항공편</a><a href="#itinerary">일정</a><a href="#checklist">준비</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title" style="padding:0">
+  <div class="wrap" data-enter>
+    <h1 class="hero__kicker" id="hero-title">베트남 다낭 · 호이안 가족여행</h1>
+    <p class="hero__date">2027. 2. 26 (금) — 3. 2 (화)</p>
+    <ul class="facts">
+      <li><strong>6명</strong><span>가족여행</span></li>
+      <li><strong>공항 근처 1박</strong><span>미케비치 2박</span></li>
+      <li><strong>2월 28일</strong><span>호이안 당일치기</span></li>
+    </ul>
+  </div>
 </section>
-</div>
-<section id="checklist"><div class="sectionhead"><h2>출발 전 준비</h2><span class="muted" id="progress" aria-live="polite"></span></div><div class="checks">
-<label class="card check"><input type="checkbox" id="hotel"><span><strong>새벽 체크인 확인</strong><small>2/26부터 3박 예약. 2/27 새벽 도착과 귀국일 짐 보관을 호텔에 확인해요.</small></span></label>
-<label class="card check"><input type="checkbox" id="van"><span><strong>공항 차량 확인</strong><small>9~12인승 밴을 알아보고, 6명과 캐리어가 모두 들어가는지 확인해요.</small></span></label>
-<label class="card check"><input type="checkbox" id="hoian"><span><strong>호이안 왕복 차량</strong><small>귀가 시간과 올드타운 밖 탑승 장소를 기사와 정해둬요.</small></span></label>
-</div></section>
+
+<section class="flights" id="flights" aria-labelledby="flights-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Flights</p><h2 id="flights-title">왕복 항공편</h2></div>
+      <p class="note" style="margin:0">각 공항 현지 시각 · 다낭은 한국보다 2시간 느려요</p>
+    </div>
+    <div class="passes">
+      <article class="pass" aria-label="가는 편">
+        <div class="pass__top"><span class="pass__dir">가는 편 · 베트남항공</span><span class="pass__no">VN433</span></div>
+        <div class="pass__route">
+          <div><span class="code">ICN</span><span class="time">23:55</span><span class="when">2/26(금) 인천</span></div>
+          <span class="leg">5시간 5분</span>
+          <div><span class="code">DAD</span><span class="time">03:00</span><span class="when">2/27(토) 다낭</span></div>
+        </div>
+        <div class="pass__foot">인천공항 <strong>20:55</strong> 도착 목표</div>
+      </article>
+      <article class="pass" aria-label="오는 편">
+        <div class="pass__top"><span class="pass__dir">오는 편 · 트리니티항공</span><span class="pass__no">TW012</span></div>
+        <div class="pass__route">
+          <div><span class="code">DAD</span><span class="time">23:35</span><span class="when">3/1(월) 다낭</span></div>
+          <span class="leg">4시간 30분</span>
+          <div><span class="code">ICN</span><span class="time">06:05</span><span class="when">3/2(화) 인천</span></div>
+        </div>
+        <div class="pass__foot">다낭공항 <strong>20:35</strong> 도착 목표</div>
+      </article>
+    </div>
+    <p class="note">시간은 기존 예약 기록 기준이에요. 편명은 같은 노선과 시간대의 공개 운항 정보를 기준으로 넣었어요. 비행시간은 예약 시각과 시차로 계산했어요.</p>
+  </div>
+</section>
+
+<section class="days" id="itinerary" aria-labelledby="days-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Itinerary</p><h2 id="days-title">날짜별 일정</h2></div>
+      <p class="note" style="margin:0">베트남 현지 시각 기준</p>
+    </div>
+
+    <details class="day day--plain">
+      <summary><span class="day__date"><span class="day__num">26</span><span class="day__dow">2월 · 금요일</span></span><h3 id="d1">인천에서 출발</h3><span class="day__toggle" aria-hidden="true"></span></summary>
+      <div class="day__body">
+      <div>
+        <ul class="timeline">
+          <li><time>20:55</time><div><strong>집 → 인천공항</strong><div class="meta"><span class="chip">개별 이동</span><span>출발지 기준 · 20:55 도착 목표</span></div></div></li>
+          <li><time>23:55</time><div><strong>다낭행 출발</strong><div class="meta"><span>베트남항공 VN433</span></div></div></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+
+    <details class="day" open>
+      <summary><span class="day__date"><span class="day__num">27</span><span class="day__dow">2월 · 토요일</span></span><h3 id="d2">공항 근처에서 휴식 · 미케비치로 이동</h3><span class="day__toggle" aria-hidden="true"></span></summary>
+      <div class="day__body">
+      <div>
+        <ul class="timeline">
+          <li><time>03:00</time><div><strong>다낭공항 → 공항 근처 숙소</strong><div class="meta"><span class="chip">차량</span><span class="dur">약 5~15분</span><span>도착 후 숙소에서 휴식</span></div></div></li>
+          <li><span class="t">늦은 오전</span><div><strong>공항 근처 숙소 → 미케비치 숙소</strong><div class="meta"><span class="chip">차량</span><span class="dur">약 15~25분</span><span>체크아웃 후 이동 · 입실 전 짐 맡기기</span></div></div></li>
+          <li><span class="t">오후</span><div><strong>숙소권 → 미케비치 산책</strong><div class="meta"><span class="chip">도보</span><span class="dur">5~15분</span><span>점심 · 가족사진 · 산책 후 체크인</span></div></div></li>
+          <li><time>18:30</time><div><strong>저녁 식사</strong></div></li>
+          <li><time>21:00</time><div><strong>미케비치 숙소권 → 용다리</strong><span class="opt">선택</span><div class="meta"><span class="chip">차량</span><span class="dur">10~20분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Dragon+Bridge%2C+Da+Nang&amp;travelmode=driving" aria-label="미케비치 숙소권에서 용다리까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>불·물 쇼 시작 · 가족 컨디션이 괜찮으면 · 여행 주간에 운영 일정 확인</span></div></div></li>
+        </ul>
+      </div>
+      <div class="day__media">
+        <div class="frame"><img src="assets/img/photo-f96192906-960.jpg" srcset="assets/img/photo-f96192906-500.jpg 500w, assets/img/photo-f96192906-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 40vw" width="960" height="722" alt="파도가 밀려드는 넓은 모래 해변" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position:30% 70%"></div>
+        <div class="frame"><img src="assets/img/photo-f153032979-960.jpg" srcset="assets/img/photo-f153032979-500.jpg 500w, assets/img/photo-f153032979-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 40vw" width="960" height="640" alt="한강을 가로지르는 노란 용 모양 다리와 다낭 시내" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position:80% 50%"></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="day__date"><span class="day__num">28</span><span class="day__dow">2월 · 일요일</span></span><h3 id="d3">호이안 올드타운과 등불</h3><span class="day__toggle" aria-hidden="true"></span></summary>
+      <div class="day__body">
+      <div>
+        <ul class="timeline">
+          <li><time>09:30</time><div><strong>조식과 호텔 휴식</strong><div class="meta"><span>여유롭게 쉬고 다낭에서 점심</span></div></div></li>
+          <li><time>14:00</time><div><strong>미케비치 숙소권 → 호이안 올드타운</strong><div class="meta"><span class="chip">전용차</span><span class="dur">45~60분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Hoi+An+Ancient+Town&amp;travelmode=driving" aria-label="미케비치 숙소권에서 호이안 올드타운까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>골목 산책과 카페</span></div></div></li>
+          <li><span class="t">저녁</span><div><strong>내원교 → 투본강 등불 거리</strong><div class="meta"><span class="chip">도보</span><span class="dur">10~15분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Japanese+Covered+Bridge%2C+Hoi+An&amp;destination=Hoi+An+Night+Market&amp;travelmode=walking" aria-label="내원교에서 투본강 등불 거리까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>저녁 식사와 등불 구경</span></div></div></li>
+          <li><time>20:00</time><div><strong>호이안 올드타운 → 미케비치 숙소권</strong><div class="meta"><span class="chip">전용차</span><span class="dur">45~60분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Hoi+An+Ancient+Town&amp;destination=My+Khe+Beach%2C+Da+Nang&amp;travelmode=driving" aria-label="호이안 올드타운에서 미케비치 숙소권까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>귀가 차량 탑승</span></div></div></li>
+        </ul>
+      </div>
+      <div class="day__media">
+        <div class="frame"><img src="assets/img/photo-f87365498-960.jpg" srcset="assets/img/photo-f87365498-500.jpg 500w, assets/img/photo-f87365498-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 40vw" width="960" height="722" alt="밤하늘 아래 형형색색 등불이 걸린 호이안 골목" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+        <div class="frame"><img src="assets/img/photo-f140197457-960.jpg" srcset="assets/img/photo-f140197457-500.jpg 500w, assets/img/photo-f140197457-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 40vw" width="960" height="722" alt="붉은 기둥과 기와지붕의 호이안 내원교" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="day__date"><span class="day__num">1</span><span class="day__dow">3월 · 월요일</span></span><h3 id="d4">한시장 쇼핑 · 공항 이동</h3><span class="day__toggle" aria-hidden="true"></span></summary>
+      <div class="day__body">
+      <div>
+        <ul class="timeline">
+          <li><span class="t">오전</span><div><strong>조식 · 체크아웃</strong><div class="meta"><span>미케비치 숙소에 짐 맡기기</span></div></div></li>
+          <li><time>12:00</time><div><strong>미케비치 숙소권 → 한시장</strong><div class="meta"><span class="chip">차량</span><span class="dur">10~20분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Han+Market%2C+Da+Nang&amp;travelmode=driving" aria-label="미케비치 숙소권에서 한시장까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>시내 점심 · 한시장 쇼핑 · 카페</span></div></div></li>
+          <li><time>18:00</time><div><strong>이른 저녁</strong></div></li>
+          <li><span class="t">저녁 식사 후</span><div><strong>한시장 → 미케비치 숙소권</strong><div class="meta"><span class="chip">차량</span><span class="dur">10~20분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Han+Market%2C+Da+Nang&amp;destination=My+Khe+Beach%2C+Da+Nang&amp;travelmode=driving" aria-label="한시장에서 미케비치 숙소권까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>짐 회수</span></div></div></li>
+          <li><time>20:35</time><div><strong>미케비치 숙소권 → 다낭공항</strong><div class="meta"><span class="chip">픽업 밴</span><span class="dur">15~25분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Da+Nang+International+Airport&amp;travelmode=driving" aria-label="미케비치 숙소권에서 다낭공항까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>공항 도착 목표</span></div></div></li>
+          <li><time>23:35</time><div><strong>인천행 출발</strong><div class="meta"><span>트리니티항공 TW012</span></div></div></li>
+        </ul>
+      </div>
+      <div class="day__media">
+        <div class="frame"><img src="assets/img/photo-f39435462-960.jpg" srcset="assets/img/photo-f39435462-500.jpg 500w, assets/img/photo-f39435462-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 100vw, 40vw" width="960" height="686" alt="알록달록한 옷감이 빼곡히 걸린 시장 통로" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="day day--plain">
+      <summary><span class="day__date"><span class="day__num">2</span><span class="day__dow">3월 · 화요일</span></span><h3 id="d5">인천 도착</h3><span class="day__toggle" aria-hidden="true"></span></summary>
+      <div class="day__body">
+      <div>
+        <ul class="timeline">
+          <li><time>06:05</time><div><strong>인천공항 도착</strong></div></li>
+          <li><span class="t">도착 후</span><div><strong>인천공항 → 집</strong><div class="meta"><span class="chip">개별 이동</span><span>목적지 기준</span></div></div></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+
+    <article class="option" aria-labelledby="opt-title">
+      <div class="option__body">
+        <p class="eyebrow">3월 1일(월) 선택 코스</p>
+        <h3 id="opt-title">바나힐 골든브리지</h3>
+        <p>한시장 대신 오전에 바나힐을 다녀오는 코스예요. 복귀가 늦어지면 한시장 일정을 줄이고 20:35 공항 도착 목표를 지켜요.</p>
+        <ul class="timeline">
+          <li><time>08:00</time><div><strong>미케비치 숙소권 → 바나힐 입구</strong><div class="meta"><span class="chip">전용차</span><span class="dur">편도 약 45~60분</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=My+Khe+Beach%2C+Da+Nang&amp;destination=Sun+World+Ba+Na+Hills&amp;travelmode=driving" aria-label="미케비치 숙소권에서 바나힐 입구까지 지도 (새 창)" target="_blank" rel="noopener">지도 ↗</a><span>체크아웃 후 짐 맡기고 출발</span></div></div></li>
+          <li><span class="t">오전</span><div><strong>바나힐 입구 → 골든브리지</strong><div class="meta"><span class="chip">케이블카</span><span class="dur">약 15~20분</span><a href="https://danangfantasticity.com/en/see-and-do/sun-world-ba-na-hills-3" target="_blank" rel="noopener" aria-label="바나힐 이용 안내 (새 창)">이용 안내 ↗</a><span>대기 별도 · 산책과 가족사진</span></div></div></li>
+          <li><time>13:30</time><div><strong>바나힐 입구 → 다낭</strong><div class="meta"><span class="chip">전용차</span><span class="dur">편도 약 45~60분</span><span>늦은 점심과 한시장</span></div></div></li>
+          <li><span class="t">저녁</span><div><strong>미케비치 숙소에서 짐 찾기</strong></div></li>
+          <li><time>20:35</time><div><strong>미케비치 숙소권 → 다낭공항</strong><div class="meta"><span class="chip">픽업 밴</span><span class="dur">15~25분</span><span>이후 23:35 인천행 출발</span></div></div></li>
+        </ul>
+      </div>
+      <div class="option__media"><img src="assets/img/photo-f71417066-960.jpg" srcset="assets/img/photo-f71417066-500.jpg 500w, assets/img/photo-f71417066-960.jpg 960w" sizes="(max-width: 900px) 100vw, 42vw" width="960" height="960" alt="거대한 돌손이 떠받친 금빛 보행 다리와 산 아래 풍경" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+    </article>
+
+    <p class="note">숙소 주소가 확정되기 전이라 다낭공항 주변과 미케비치 일대를 기준으로 잡았어요. 예상시간은 편도 이동 기준이며 입국심사, 차량 대기, 식사·관광 시간은 별도예요.</p>
+  </div>
+</section>
+
+<section class="prep" id="checklist" aria-labelledby="prep-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Before you go</p><h2 id="prep-title">출발 전 준비</h2></div>
+      <div class="progress"><div class="bar" aria-hidden="true"><i></i></div><span id="progress" aria-live="polite"></span></div>
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="airport-hotel"><span><strong>공항 근처 숙소 1박</strong><small>2/26 체크인~2/27 체크아웃. 2/27 새벽 도착 예정이라고 알리고 객실 유지와 새벽 체크인을 확인해요.</small></span></label>
+      <label class="check"><input type="checkbox" id="beach-hotel"><span><strong>미케비치 숙소 2박</strong><small>2/27 체크인~3/1 체크아웃. 입실 전과 귀국일 체크아웃 후 모두 미케비치 숙소에 짐을 맡겨요.</small></span></label>
+      <label class="check"><input type="checkbox" id="van"><span><strong>공항 차량 확인</strong><small>9~12인승 밴을 알아보고, 6명과 캐리어가 모두 들어가는지 확인해요.</small></span></label>
+      <label class="check"><input type="checkbox" id="hoian"><span><strong>호이안 왕복 차량</strong><small>귀가 시간과 올드타운 밖 탑승 장소를 기사와 정해둬요.</small></span></label>
+    </div>
+  </div>
+</section>
 </main>
-<footer>여행 정보 · <a href="https://vietnam.travel/things-to-do/da-nang-travel-guides/">다낭 이동 안내</a> · <a href="https://danangfantasticity.com/en/the-dragon-show">용다리 공연</a> · <a href="https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/">호이안 관광 안내</a> · <a href="https://www.onthegotours.com/Vietnam/Danang-Beach-Break-Superior-9-days">해변 사진 출처</a></footer>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">DA NANG · HOI AN</span>
+    <div class="links"><a href="https://vietnam.travel/things-to-do/da-nang-travel-guides/">다낭 이동 안내</a><a href="https://danangfantasticity.com/en/the-dragon-show">용다리 공연</a><a href="https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/">호이안 관광 안내</a></div>
+    <p class="credit" id="credits">사진 Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Da_Nang_china_Beach_2020_IMG_4009.jpg">Kuroczynski</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_3.jpg">Christophe95</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Japanese_Covered_Bridge_Hoi_An_(16538751410).jpg">Avi Alpert</a> (CC BY-SA 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Da_Nang_Dragon_Bridge.jpg">Person-with-No Name</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Fabric_in_Han_Market_-_Da_Nang,_Vietnam_-_DSC02377.JPG">Daderot</a> (CC0) · <a href="https://commons.wikimedia.org/wiki/File:Golden_Bridge_(Vietnam).jpg">Trung Le</a> (CC BY 2.0)</p>
+  </div>
+</footer>
+
 <button class="back-to-top" type="button" aria-label="맨 위로 가기" hidden><span aria-hidden="true">↑</span></button>
+
 <script>
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
 const backToTop = document.querySelector('.back-to-top');
-function updateBackToTop() {
-  backToTop.hidden = window.scrollY < 320;
-}
+function updateBackToTop() { backToTop.hidden = window.scrollY < 480; }
 window.addEventListener('scroll', updateBackToTop, { passive: true });
 window.addEventListener('pageshow', updateBackToTop);
 backToTop.addEventListener('click', () => {
@@ -174,51 +437,38 @@ backToTop.addEventListener('click', () => {
 });
 updateBackToTop();
 
-for (const day of document.querySelectorAll('#itinerary details')) {
+for (const day of document.querySelectorAll('#itinerary details.day')) {
   const summary = day.querySelector('summary');
   let animation;
   let expanded = day.open;
-
   summary.addEventListener('click', event => {
-    if (event.defaultPrevented) return;
-
     if (reducedMotion.matches || typeof day.animate !== 'function') {
-      if (animation) {
-        animation.cancel();
-        animation = undefined;
-        day.style.overflow = '';
-        day.open = expanded;
-      }
+      if (animation) { animation.cancel(); animation = undefined; day.style.overflow = ''; day.open = expanded; }
       return;
     }
-
     event.preventDefault();
     const startHeight = day.getBoundingClientRect().height;
     expanded = animation ? !expanded : !day.open;
     animation?.cancel();
-
     day.open = expanded;
     const endHeight = day.getBoundingClientRect().height;
     day.open = true;
     day.style.overflow = 'hidden';
-
     animation = day.animate(
       { height: [startHeight + 'px', endHeight + 'px'] },
       { duration: expanded ? 280 : 230, easing: 'cubic-bezier(.2,.7,.3,1)' }
     );
-
-    animation.onfinish = () => {
-      day.open = expanded;
-      day.style.overflow = '';
-      animation = undefined;
-    };
+    animation.onfinish = () => { day.open = expanded; day.style.overflow = ''; animation = undefined; };
   });
 }
 
 const checks = [...document.querySelectorAll('.check input')];
 const progress = document.querySelector('#progress');
+const fill = document.querySelector('.bar i');
 function updateProgress() {
-  progress.textContent = checks.filter(check => check.checked).length + ' / ' + checks.length + ' 완료';
+  const done = checks.filter(c => c.checked).length;
+  progress.textContent = done + ' / ' + checks.length + ' 완료';
+  fill.style.width = (done / checks.length * 100) + '%';
 }
 for (const check of checks) {
   const key = 'danang-trip-2027-' + check.id;
